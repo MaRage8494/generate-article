@@ -4,7 +4,7 @@ BUILD := build
 PDF := $(BUILD)/article.pdf
 SOURCES := $(sort $(wildcard docs/*.md))
 ASSETS := $(wildcard assets/*.png)
-SUPPORT := filters/table_labels.lua tex/preamble.tex Makefile
+SUPPORT := filters/table_labels.lua tex/preamble.tex bib.bib gost-r-7.0.100-2018.csl Makefile
 
 .DEFAULT_GOAL := pdf
 .PHONY: all pdf check clean rebuild
@@ -20,6 +20,7 @@ $(PDF): $(SOURCES) $(ASSETS) $(SUPPORT)
 	  --variable=papersize:a4 --variable=geometry:margin=2.2cm \
 	  --variable=colorlinks:true --variable=linkcolor:blue \
 	  --number-sections --include-in-header=tex/preamble.tex \
+	  --citeproc --bibliography=bib.bib --csl=gost-r-7.0.100-2018.csl \
 	  --lua-filter=filters/table_labels.lua --output=$@
 
 check: pdf
