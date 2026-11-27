@@ -1,0 +1,11 @@
+% PDF layout only; content is stored in Markdown.
+\usepackage{caption}
+\usepackage{float}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\captionsetup[table]{position=top}
+\AtBeginDocument{\renewcommand{\contentsname}{Оглавление}\renewcommand{\figurename}{Рисунок}\renewcommand{\tablename}{Таблица}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\raggedbottom
